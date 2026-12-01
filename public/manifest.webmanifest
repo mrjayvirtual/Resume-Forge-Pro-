@@ -1,0 +1,15 @@
+{
+  "name": "Resume Forge Pro",
+  "short_name": "Resume Forge",
+  "description": "Build resumes, CVs and cover letters with live scoring. By MrJayVirtual.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070a14",
+  "theme_color": "#070a14",
+  "icons": [
+    { "src": "/icons/icon-512.png", "sizes": "192x192 512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
