@@ -1,6 +1,21 @@
-# 📄 Resume Forge Pro
+<div align="center">
+
+<img src="https://resume-forge-pro-mrjayvirtual.vercel.app/icons/icon-512.png" width="128" alt="Resume Forge Pro logo" />
+
+# Resume Forge Pro
 
 ### Shape Your Experience. Tell Your Story. Move Your Career Forward.
+
+[![Live app](https://img.shields.io/badge/Live_app-Open-9b8cff?style=for-the-badge)](https://resume-forge-pro-mrjayvirtual.vercel.app)
+[![Installable PWA](https://img.shields.io/badge/PWA-Installable-e9d5a1?style=for-the-badge)](https://resume-forge-pro-mrjayvirtual.vercel.app)
+
+![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-ff0055?logo=framer&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
+
+</div>
 
 **Resume Forge Pro** is a practical career-document and job-application workspace designed to help people turn their experience, skills, education, projects, and ambitions into clear, polished professional documents.
 
@@ -38,24 +53,25 @@ Resume Forge Pro can support:
 - Build resumes, CVs, and cover letters.
 - Work with six document templates.
 - Edit structured sections with a live preview.
-- Organise professional experience, education, certifications, projects, skills, languages, and references.
+- Organise professional experience, education, certifications, projects, skills, languages, and references, with start and end dates or "Currently".
 - Add a profile photo or signature where appropriate.
 - Create and refine documents for different roles and career directions.
 
 ### 🎯 Understand Job Alignment
 - Compare a resume with a target job description.
-- Review explainable readiness indicators covering completeness, job alignment, content quality, and formatting.
+- Review explainable readiness indicators covering completeness, job alignment, content quality, and formatting, with strengths and next fixes while you type.
 - Use the job-link reader to bring publicly accessible job-post information into the review process.
 - Identify areas that may need clearer wording, stronger evidence, or closer alignment with the role.
 
 ### ✍️ Improve Your Writing
-- Use optional AI-assisted writing to help refine professional language.
+- Use optional AI-assisted writing to help refine professional language, draft cover letters and rewrite bullet points.
+- Practise interview questions with the AI Coach and get scored feedback with a stronger model answer.
 - Work with supported AI providers when a provider key is configured.
 - Continue using core document-building features in Basic mode without an AI provider key.
 
 ### 🔎 Explore Opportunities
-- Discover job leads surfaced from public job boards.
-- Use quick search links to explore additional opportunities.
+- Discover job leads surfaced from public job boards, tailored to the roles in your profile.
+- Use quick search links (including Jobberman, MyJobMag and Indeed) to explore additional opportunities.
 - Open the original source and verify role details, eligibility, deadlines, and application requirements before applying.
 
 ### 📌 Keep Your Career Activity Organised
@@ -69,7 +85,11 @@ Resume Forge Pro can support:
 - Download editable Word-compatible documents.
 - Export plain text.
 - Copy document content.
-- Create a share link when you choose to share your document.
+- Create a share link when you choose to share your document (a consent prompt appears first).
+
+### 📲 Install It Like an App
+- **Android and desktop Chrome or Edge:** use the Install button inside the app.
+- **iPhone and iPad:** tap Share, then Add to Home Screen.
 
 ---
 
@@ -91,6 +111,23 @@ Resume Forge Pro is useful beyond the act of generating a document. It encourage
 - **Consistency:** keep dates, sections, and professional details organised.
 - **Adaptability:** prepare different versions for different opportunities.
 - **Ownership:** review your information and decide what to include before sharing.
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+  U[Browser: React and Framer Motion] --> S[(Browser storage)]
+  U --> API1[api/ai]
+  U --> API2[api/jobs]
+  U --> API3[api/fetch-job]
+  U --> API4[api/feedback]
+  API1 --> P{AI provider chain}
+  P --> G[Gemini]
+  P --> Q[Groq]
+  P --> O[OpenAI]
+  API2 --> J[Open job boards]
+  API4 --> N[ntfy alerts]
+```
 
 ## 🔐 Privacy, Storage & User Control
 
@@ -115,6 +152,14 @@ Resume Forge Pro is a career preparation tool, not a recruitment agency, employe
 - Job listings collected from public sources may be outdated or incomplete. Confirm details on the original employer or job-board page.
 - AI writing requires a configured provider key. Without one, the app remains usable in Basic mode.
 - The current free AI usage counter is client-side and should be treated as a soft limit, not account-level enforcement.
+- LinkedIn blocks automated reading. Export your profile as a PDF and import it instead.
+
+## 🗺️ Roadmap
+
+- Google sign-in and cloud sync
+- Automatic Pro activation after payment
+- Team and coach workspaces
+- Deeper job matching
 
 ## 🌐 Try Resume Forge Pro
 
@@ -146,9 +191,24 @@ npm run build
 
 ### Configuration
 
-Optional AI provider configuration is documented in the [environment example file](.env.example).
+Optional AI provider configuration is documented in the [environment example file](.env.example). Keep provider keys private. Do not commit real credentials or place secret keys in client-side code.
 
-Keep provider keys private. Do not commit real credentials or place secret keys in client-side code.
+| Name | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Primary AI provider |
+| `GROQ_API_KEY` | Optional free backup provider |
+| `OPENAI_API_KEY` | Optional second backup provider |
+| `NOTIFY_NTFY_TOPIC` | Optional push alerts for urgent feedback |
+| `NOTIFY_WEBHOOK_URL` | Optional Slack, Discord or Zapier webhook |
+| `PRO_CODES` | Optional comma separated codes that unlock Pro for 31 days |
+
+### Project structure
+
+```
+api/        serverless functions (ai, jobs, fetch-job, feedback, redeem, status)
+public/     web app manifest, service worker, icons
+src/        React app (App, Shell, Install, data helpers, styles)
+```
 
 ## 🏷️ Project Topics
 
@@ -157,8 +217,8 @@ resume-builder · cv-builder · cover-letter · career-tools · job-search · jo
 ## 🧩 Project Identity
 
 - **Product:** Resume Forge Pro
-- **Creator:** MrJayVirtual
-- **Studio:** JayVirtual
+- **Creator:** MrJayVirtual (Joshua Ikpendu)
+- **Studio:** JayVirtual | MRJAYVIRTUAL Technologies
 - **Brand philosophy:** Creativity Meets Technology.
 - **Guiding idea:** Help people communicate their value, prepare with intention, and take their next professional step.
 
@@ -166,6 +226,12 @@ Resume Forge Pro is part of the JayVirtual product family. It shares the family'
 
 ---
 
+<div align="center">
+
 *Resume Forge Pro — Build your story. Present your value. Forge your next opportunity.*
 
 **Crafted by MrJayVirtual | JayVirtual — Creativity Meets Technology.**
+
+[LinkedIn](https://www.linkedin.com/in/joshua-ikpendu/)
+
+</div>
